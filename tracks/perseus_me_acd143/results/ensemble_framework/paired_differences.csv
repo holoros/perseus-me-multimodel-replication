@@ -1,0 +1,23 @@
+comparison,diff,lo,hi,share_pos
+E3_a143 minus E3 (old),-1.9894,-3.4473,-0.4376,0.0100
+E8f_a143 minus E8f (old),-0.2997,-0.9881,0.4721,0.2540
+IMF2 V1 forecast (14.3) minus IMF2 V1 forecast (old),-0.2543,-0.6039,0.1798,0.1220
+IMF2 V1 forecast (14.3) minus E3,-2.9424,-4.5589,-0.8866,0.0010
+IMF2 V1 forecast (old) minus E3,-2.6881,-4.4564,-0.5562,0.0050
+IMF2 V1 forecast (14.3) minus E3_a143,-0.9529,-2.4779,1.3446,0.1970
+IMF2 V1 forecast (old) minus E3_a143,-0.6986,-2.3085,1.5785,0.2640
+IMF2 V1 forecast (14.3) minus E8f,3.4346,1.6767,5.1707,1.0000
+IMF2 V1 forecast (old) minus E8f,3.6889,1.9013,5.4579,1.0000
+IMF2 V1 forecast (14.3) minus E8f_a143,3.7342,2.1668,5.2292,1.0000
+IMF2 V1 forecast (old) minus E8f_a143,3.9885,2.3943,5.4864,1.0000
+IMF2 V1 forecast (14.3) minus OSM mortcal,3.6743,2.3594,4.7695,1.0000
+IMF2 V1 oracle (14.3) minus IMF2 V1 oracle (old),-1.1828,-2.2792,0.7058,0.0670
+IMF2 V1 oracle (14.3) minus E3,2.0255,0.3612,3.8248,0.9890
+IMF2 V1 oracle (old) minus E3,3.2083,0.6274,5.2218,0.9890
+IMF2 V1 oracle (14.3) minus E3_a143,4.0150,2.2077,5.9183,1.0000
+IMF2 V1 oracle (old) minus E3_a143,5.1978,2.6458,7.3509,1.0000
+IMF2 V1 oracle (14.3) minus E8f,8.4025,6.5436,9.9216,1.0000
+IMF2 V1 oracle (old) minus E8f,9.5853,7.1534,11.1542,1.0000
+IMF2 V1 oracle (14.3) minus E8f_a143,8.7021,6.9728,9.9767,1.0000
+IMF2 V1 oracle (old) minus E8f_a143,9.8849,7.4291,11.2465,1.0000
+IMF2 V1 oracle (14.3) minus OSM mortcal,8.6422,7.2783,9.4782,1.0000

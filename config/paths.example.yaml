@@ -1,0 +1,17 @@
+# Copy to config/paths.yaml and edit. Every root used by the reproduction layer is set here (or by a PME_* environment variable, which wins).
+# Keys map to environment variables by upper-casing and prefixing PME_ (pme_home -> PME_HOME). Values may use ~ and ${other_key}.
+# Layout note: the PERSEUS-ME scripts in tracks/perseus_me_acd143 address the working tree as ~/perseus_me. Either use pme_home: ~/perseus_me or
+# make ~/perseus_me a symlink to your pme_home (reproduce/run_all.sh stage validate checks this and prints the exact ln command).
+pme_home: ~/perseus_me                       # working tree: me_state/, tracks/, pairs/, run/ (inputs and outputs live here, never in the repo)
+fia_root: ~/fia_data                         # PUBLIC FIADB state CSV downloads (ME_PLOT.csv with public fuzzed and swapped LAT/LON, ME_COND.csv, ...)
+esi_raster: ${pme_home}/me_state/acd142/ext/esi_v9na_30m_int16x10_MEcrop.tif   # ESI v9na 30 m, Maine crop, int16 x 10 (see reproduce/DATA.md)
+venv: ${pme_home}/venv                       # Python environment (see reproduce/requirements-python.txt)
+frozen_stack: ${pme_home}/tracks/acd142      # checkout of the frozen v2.3 scoring stack (tools/score, tools/mpi23, ...); NOT in this repository, see reproduce/DATA.md
+frozen_repo: ${pme_home}/frozen/t5_rerun     # holoros/multimodel-carbon at b92c437 (read only; engines/treelist/run_treelist.py md5 c4e6916c...)
+a3_work: ${pme_home}/me_state/acd143/a3_work # statewide run working folder (code/, engine/, maps/, work/, out/); on a cluster, a scratch path
+a3_me_state: ${pme_home}/me_state            # me_state root read by the statewide run (inventory/, aoi/)
+stage_dir: ${pme_home}/work/a3_esi_stage     # staging folder of tools/a3_stage_esi.py
+host_profile: cardinal                       # profiles/<name>/host.yaml of the frozen repo used by the statewide launcher
+module_setup: ":"                            # shell snippet run by a143_run.sh before the venv (cluster module loads); ":" = nothing
+python: ${venv}/bin/python
+rscript: Rscript

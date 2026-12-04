@@ -1,0 +1,45 @@
+# Reproducing the PERSEUS-ME ACD 14.3 scorecard row (public-coordinate path)
+
+`reproduce/run_all.sh` runs the chain in order and gates each stage. Read `DATA.md` first: it says which inputs you supply, which steps used non-public positions in the published run, and why the published numbers are **not** expected to reproduce exactly on public coordinates.
+
+## Status on 4 Dec 2026 (what was actually run)
+* Run for real on the authors' server, public FIADB positions only, in a scratch tree: stage `validate` (contract, layout, frozen-stack md5 list, template rendering) and stage `sitemaps` (ESI at public positions, csi maps, gates). All gates passed. The SICOND and 14 m csi maps are byte-identical to the published run; the ESI maps are public-coordinate references and differ from the published ESI maps by 0.85 to 0.90 m on average.
+* Tested on published arrays: the row-order shuffle gate (531 arrays, max abs difference 1.1e-16), the ensemble checks gate and the tier 2 comparison, to exercise the gate code. These are not public-coordinate results.
+* `--dry-run` of all seven stages passes (every referenced script exists, every command printed).
+* **Not run:** stages `projections`, `assembly`, `statewide`, `ensfw` and `row` (hours of compute, the statewide run needs a 48 core cluster node, and the frozen scoring stack and registered release trees are not in a public repository). **No public-coordinate MPI row exists, and the published row has not been reproduced.** `reference_values.yaml` lists a public-coordinate reference only for the site-map step.
+
+## Quick start
+```
+cd <repo>
+cp config/paths.example.yaml config/paths.yaml        # edit roots; no tokens or credentials in this file
+bash reproduce/run_all.sh --dry-run                        # plan, script check, contract check (read only)
+bash reproduce/run_all.sh --stage validate,sitemaps        # needs the public FIADB CSVs and the ESI raster (DATA.md)
+nohup setsid bash reproduce/run_all.sh --stage projections > projections.log 2>&1 < /dev/null &   # hours
+```
+Options: `--paths FILE`, `--stage a,b`, `--shuffle-seed N`, `--statewide-run`, `--list`. `run_all.sh --stage validate` fails with the exact `ln -s` command when `~/perseus_me` or `~/perseus_me/tracks/acd143` does not resolve to your roots (the shipped track scripts use those literal paths and were not edited).
+
+## Stages and gates
+| Stage | What it runs | Gate (tier 1 stops the run; tier 2 only reports) |
+|---|---|---|
+| validate | renders `run/env.sh` and `run/h1_cfg.yaml`, checks `data_contract.yaml` and `frozen_stack.tsv` | tier 1: columns, row counts, md5 where public, no coordinate-like column in derived maps, 115 frozen-stack md5 |
+| sitemaps | `public/r0_esi_public.R`, `public/r0_maps_public.py` | tier 1: columns, unique ids, row count equals the public plot table, md5 equal to the public-coordinate reference when your snapshot md5 equals the pinned one, SICOND and 14 m map md5 |
+| projections | `run/smoke.sh`, `chainA.sh`, `chainB.sh`, `finish.sh`, `a2_finish.sh` | tier 1: P2 chains ok and none failed, P3 files written; tier 2: published 1,732 chains |
+| assembly | `a2_assemble.py gate`, stage 1 scoring tag a, real row-order shuffle (tag s: `a2_prep_cfg.py --shuffle-seed`, `a2_shuffle_inputs.py`, `a2_score_run.py s`) | tier 1: acd141 gate (43.6838 [41.6799, 45.3871], C5 net 28.6838, tol 5e-4), shuffle invariance at 1e-9 |
+| statewide | stages code and maps, rebuilds `run_treelist143.py` from the frozen file and compares, optional launch, `verify_full.py` | tier 1: rebuild equals shipped copy, AcadianGY.R md5, 3,565 stands, no failures, stock check at 1e-9, no removals in no_harvest |
+| ensfw | `ensfw/run_*.sh`, `tools/assemble_ens.py` | tier 1: every numeric check at 1.1e-3 (largest published value 1.03e-3) |
+| row | `a2_assemble.py row` for tag a, label-shuffle tag s (seed 7, D24) | tier 1: five pillars present within 0..100; tier 2: published pillars and MPI 70.46 (67.92 to 72.82), C5 net 70.06, seed 20261103 and 1,000 bootstrap draws |
+
+Each tolerance in `reference_values.yaml` carries its measured basis. Tier 2 values have no tolerance on purpose.
+
+## Known blockers for an outside user
+1. The frozen v2.3 scoring stack, the hindcast and engine libraries (`tracks/acd142`, `tracks/G` of the authors' server) are **not in any public repository** (their commits are absent from GitHub). Stages assembly, projections and sitemaps (the csi step) need them. `frozen_stack.tsv` lists the 115 files by md5.
+2. The registered release trees read by the assembly and ensemble stages (`me_state/mpi23`, `v23_D`, `bakuzis`, `v26_W`) are not distributed.
+3. The statewide run needs the cluster scheduler wrappers and the registered `kr.py` and `kr2.py` (k_r calibration), none of which are in the repository; set `PME_KR` from them. The published k_r values (2.139209 then 2.173223) are for the published inputs.
+4. `run_p3.sh` seeds for the ensemble rows are not recorded in `RUN.md`; set `PME_ENS_P3_SEED_A` and `PME_ENS_P3_SEED_S` (unverified).
+5. ESI raster and the brms SDImax lookup: public availability unverified.
+6. The track scripts still contain `~/perseus_me` roots. Only the 14 previously withheld files were parameterised (lineage: `lineage/withheld_rewrite.tsv`).
+
+## Lineage of the previously withheld files
+Besides the 14 withheld files, seven already published scripts that held a server home path (`ensfw/imf2tools/imf2_lib.py`, `ensfw/tools/assemble_ens.py`, `ens_mkcfg.py`, `ens_p3.py`, `ens_stage1.py`, `run/mkcfg_c5.py`, `tools/a143_second.R`) were rewritten the same way, and `RUN.md` had two scheduler job ids replaced; md5 values quoted in the amendments for those files refer to the originals (mapping in `lineage/withheld_rewrite.tsv`).
+
+`lineage/rewrite_withheld.py` applies scripted substitutions to byte copies of the originals; each rewritten file starts with a header comment holding the original md5. `run_treelist143.py` was verified two ways: rebuilding it with the rewritten `mk143.py` from the frozen `run_treelist.py` (b92c437, md5 c4e6916c) reproduces the shipped file, and the original `mk143.py` reproduces the original md5 28b492a9. `lineage/derive_public_maps.py` derives `public/r0_maps_public.py` from the source `r0_maps.py` the same way.

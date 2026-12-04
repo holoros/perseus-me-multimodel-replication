@@ -1,0 +1,12 @@
+# lineage: source tracks/acd143/tools/a3_statewide/engine143.yaml, original md5 b2fe6c21214568445ae477b9e199f9a1
+# rewritten by reproduce/lineage/rewrite_withheld.py (path roots replaced by PME_* environment variables or expanduser forms); logic otherwise unchanged; see reproduce/lineage/withheld_rewrite.tsv
+# AcadianGY 12.5.1 + FVS-ACD 14.3 switches (arm A0) through code/run_treelist143.py (A3 statewide set).
+engine: acd143
+label: "FVS-ACD 14.3 (production/14.3-f53216b AcadianGY.R), arm A0: use.treemort.v143, use.treemort.v143.cut, use.dg.v143, use.dht.v143 TRUE, lref 0"
+pins:
+  engine_R: {path: ${PME_A3_WORK}/engine/AcadianGY.R, md5: b137017bd29697712dff17a5423e9026}
+  chunk_R: {path: ${PME_A3_WORK}/code/acd143_state_chunk.R, md5: b778541ab04045766b4e1448df59d6d6}
+calibration_domain:
+  status: in_domain
+  reason: "AcadianGY production file with 14.3 switches, Maine AOI; csi from SICOND (SIBASE 50) else 14 m, ESI and SDImax and L3 by PLT_CN maps (D15)"
+  fitted: "see PREREG_acd143 and AMENDMENT_A3_statewide_cardinal_20261203"

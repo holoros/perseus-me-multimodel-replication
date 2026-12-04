@@ -1,0 +1,7 @@
+# rendered or local files, never commit
+config/paths.yaml
+config/env.sh
+tracks/perseus_me_acd143/run/h1_cfg.yaml
+reproduce/work/
+*.log
+__pycache__/

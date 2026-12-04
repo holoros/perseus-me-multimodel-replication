@@ -1,0 +1,26 @@
+row,MPI
+IMF2 V1 oracle (old),86.3853
+ensemble.E3_fvs_osm (old),83.1770
+ensemble.E4f_recal,82.5677
+ensemble.E4f,81.7574
+ensemble.E2_fvs,81.5362
+IMF2 V1 forecast (old),80.4889
+ensemble.E8f (old),76.8000
+osm.segmented_mortcal,76.5603
+ensemble.E4f_recal_median,75.4452
+ensemble.E9f,75.0807
+ensemble.E8f_median,74.1108
+osm.segmented,73.5895
+ensemble.E4f_median,73.2505
+ensemble.E9f_median,69.7798
+landis.registered_tables,63.5193
+fvs.study_recal,59.7299
+fvs.fvsmodern_bayes,58.2317
+cbm_gated.FVS_FIAW_NEW,52.1355
+fvs.acd_fs2026,51.5955
+fvs.acd_default,47.0948
+fvs.default_growcal,45.5537
+fvs.default,43.0191
+cbm_af.papa2023,38.3782
+cem.engine_seeded_v2,34.0054
+fia_curves.hybrid_fits,31.4663

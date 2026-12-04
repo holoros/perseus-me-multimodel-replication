@@ -1,0 +1,15 @@
+# Python environment of the PERSEUS-ME runs on the authors' server (read from `pip freeze` of the venv used by every script here, 4 Dec 2026).
+# Python 3.11.18 (venv created from a 3.11.18 interpreter). The northern-forest-mpi README states Python 3.9 for its scoring scripts; the acd143 chain used 3.11.18.
+iniconfig==2.3.1
+numpy==2.1.3
+packaging==26.3
+pandas==2.2.3
+pluggy==1.7.0
+pyarrow==18.1.0
+pytest==8.3.4
+python-dateutil==2.9.0.post0
+pytz==2026.6
+PyYAML==6.0.2
+six==1.17.0
+tabulate==0.10.0
+tzdata==2026.6

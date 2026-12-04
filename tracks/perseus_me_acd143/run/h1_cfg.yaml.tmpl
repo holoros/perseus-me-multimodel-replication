@@ -1,0 +1,57 @@
+# lineage: source tracks/acd143/run/h1_cfg.yaml, original md5 37d5f7ddec40c34f3f74355ef7db999e
+# rewritten by reproduce/lineage/rewrite_withheld.py (path roots replaced by PME_* environment variables or expanduser forms); logic otherwise unchanged; see reproduce/lineage/withheld_rewrite.tsv
+# PERSEUS-ME hindcast for every plot engine, track A (docs/PERSEUS_ME_HINDCAST_ALL_ADDENDUM.md). Pre-registered; change
+# only by a dated amendment in the addendum. Chain, design, bin and band settings are those of perseus_me_hindcast.yaml (T3).
+hindcast_id: perseus_me_hindcast_all
+statecd: 23
+fia_root: ${PME_FIA_ROOT}
+run_root: ${PME_HOME}/me_state/hindcast_all
+t3_release: ${PME_HOME}/me_state/hindcast/release
+t3_values: ${PME_HOME}/me_state/hindcast/restricted/values
+chains:
+  first_invyr: [1999, 2003]
+  full_forest_min: 0.99
+  harvest_trtcd_range: [10, 30]
+  stand_replacing_dstrbcd: [30, 31, 32, 80, 90, 91, 92, 93, 94, 95]
+  grm_cut_components: true
+design:
+  evalid: 230803
+  bundle_evalids: [230803, 235552, 230601, 230801, 231301, 231801, 232401, 231303, 231803, 232403]
+horizon_bins: {h05: [3, 7], h10: [8, 12], h15: [13, 17], h20: [18, 22], h25: [23, 27]}
+bands: {stock: [0.90, 1.10], component: [0.85, 1.15]}
+z: 1.959964
+horizon_max_years: 30
+recruit_cf_min_trees: 20
+engines:
+  fvs:                                   # reproduction check only (engines/fvs/run_hindcast.py, unchanged)
+    runner: engines/fvs/run_hindcast.py
+    arms: [default]
+    variant: ne
+    nosprout: true
+    regeneration: none
+    dropped_records: zero
+    host: profiles/cardinal/host.yaml
+    in_sample: unknown
+  osm:
+    runner: tools/hindcast_all/run_treelist_h1.py
+    arms: [continuous]
+    step_years: 5
+    offsets: interpolated
+    in_sample: unknown
+  acd141:
+    runner: tools/hindcast_all/run_treelist_h1.py
+    arms: [acd_v141_csi14, acd_v141_sicond]
+    step_years: 1
+    offsets: exact
+    in_sample: unknown_possible_overlap
+  cem:
+    runner: tools/hindcast_all/cem_h1.sh
+    arms: [engine_seeded_v2]
+    step_years: 5
+    cycles: 6
+    sims: 20
+    seed: 20261029
+    baseline_year: 1999
+    baseline_window: 5
+    offsets: interpolated
+    in_sample: out_of_sample_by_plot

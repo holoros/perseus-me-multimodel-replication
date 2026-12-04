@@ -1,0 +1,39 @@
+# Machine-readable data contract for the PERSEUS-ME ACD 14.3 reproduction layer (read by reproduce/lib/gates.py contract; human version: DATA.md).
+# access: public | public_derived (built by the user from public inputs) | unverified_public (public release status not confirmed) | proprietary
+# Positions: this layer uses ONLY the public FIADB LAT and LON (fuzzed and swapped). No input below carries, and none may carry, other plot positions.
+roots:
+  pme_home: PME_HOME
+  fia_root: PME_FIA_ROOT
+  frozen_stack: PME_FROZEN_STACK
+  frozen_repo: PME_FROZEN_REPO
+inputs:
+  - {id: fiadb_ME_PLOT, root: fia_root, path: ME_PLOT.csv, access: public, step: [site maps, hindcast chains, pairs],
+     source: "USDA Forest Service FIA DataMart, FIADB state download for Maine (ME_PLOT.csv); download date of the pinned copy unverified",
+     columns: [CN, INVYR, STATECD, UNITCD, COUNTYCD, PLOT, LAT, LON], units: "LAT and LON decimal degrees WGS84, public fuzzed and swapped positions", rows: 21638, md5: 0a69775195a7e78a81a04e97d68db020}
+  - {id: fiadb_ME_COND, root: fia_root, path: ME_COND.csv, access: public, step: [csi from SICOND, SDImax type group, statewide run],
+     source: "FIA DataMart ME_COND.csv", columns: [PLT_CN, CONDID, SICOND, SIBASE, COND_STATUS_CD, CONDPROP_UNADJ, FORTYPCD], units: "SICOND feet at base age SIBASE; the code multiplies by 0.3048", rows: 27564, md5: 193b92f411d03106d77623b888ae9885}
+  - {id: fiadb_ME_TREE, root: fia_root, path: ME_TREE.csv, access: public, step: [hindcast chains, pair building], source: "FIA DataMart ME_TREE.csv",
+     columns: [PLT_CN, STATUSCD, DIA, DRYBIO_AG, TPA_UNADJ], units: "DIA inches, DRYBIO_AG pounds, TPA_UNADJ trees per acre", rows: 1030866, md5: d86915c870ab51831a211b4fce57b96d}
+  - {id: fiadb_ME_TREE_GRM_COMPONENT, root: fia_root, path: ME_TREE_GRM_COMPONENT.csv, access: public, step: [observed growth, mortality, removals], source: "FIA DataMart ME_TREE_GRM_COMPONENT.csv", rows: 756788, md5: b8034af21a7678adf11c6f79f0a2617e}
+  - {id: fiadb_ME_POP_EVAL, root: fia_root, path: ME_POP_EVAL.csv, access: public, step: [design weights], source: "FIA DataMart ME_POP_EVAL.csv", rows: 117, md5: 8264806d4fc2ec02a5574be893cdcc31}
+  - {id: fiadb_ME_POP_STRATUM, root: fia_root, path: ME_POP_STRATUM.csv, access: public, step: [design weights], source: "FIA DataMart ME_POP_STRATUM.csv",
+     columns: [CN, EVALID, ADJ_FACTOR_SUBP, ADJ_FACTOR_MICR], rows: 5206, md5: 384701f5d8c49f3fdf6de1bf8aa6bcf7}
+  - {id: esi_raster_maine, root: pme_home, path: me_state/acd142/ext/esi_v9na_30m_int16x10_MEcrop.tif, access: unverified_public, step: [site maps],
+     source: "ESI v9na 30 m (Environmental Site Index) product, Maine crop, Int16 x 10, nodata -32768; the release used is a DRAFT of the authors' NA 30 m site productivity products, outside availability unverified",
+     units: "metres (value / 10)", md5: 2775250a0649110003dd746b095b89d7}
+  - {id: eco_map, root: pme_home, path: me_state/acd142/sdimax/me_pltcn_eco.csv, access: public_derived, step: [SDImax lookup, statewide run],
+     source: "built from the public FIADB plot positions and the EPA Level III ecoregion polygons (https://www.epa.gov/eco-research/level-iii-and-iv-ecoregions-continental-united-states) by tools/sdimax/me_plot_eco_map.R of the frozen stack (needs R package sf)",
+     columns: [PLT_CN, l3, l2], rows: 21638, md5: 471eb0e8f2cbb0b7fbe06371b316a241, no_coordinate_columns: true}
+  - {id: sdib_map, root: pme_home, path: me_state/acd142/sdimax/me_sdib_base.csv, access: public_derived, step: [statewide run, hindcast chains, Bakuzis projection],
+     source: "tools/sdimax/build_me_sdib_maps.R of the frozen stack from eco_map, fiadb_ME_COND and the brms SDImax lookup (brms.SDImax.1-27-24.csv; public availability unverified)",
+     columns: [PLT_CN, sdib], units: "trees per hectare at 25.4 cm", rows: 19115, md5: 4a8a2fcfa9c9d88ee0187922dc04b92d, no_coordinate_columns: true}
+  - {id: esi_map_public, root: pme_home, path: me_state/acd142/restricted/esi_by_pltcn.csv, access: public_derived, tier: output, step: [site maps],
+     source: "OUTPUT of reproduce/public/r0_esi_public.R (public positions only)", columns: [PLT_CN, esi, esi_src], units: metres, no_coordinate_columns: true}
+  - {id: frozen_run_treelist, root: frozen_repo, path: engines/treelist/run_treelist.py, access: public, step: [statewide run],
+     source: "https://github.com/holoros/multimodel-carbon commit b92c437 (branch feat/perseus-me-rerun)", md5: c4e6916cc38fbbd05e9429c960cf2c28}
+  - {id: frozen_tlcore, root: frozen_repo, path: engines/treelist/tlcore.py, access: public, step: [statewide run], source: "same commit", md5: 9c518f5f014e7be4099d7235841dbf9c}
+  - {id: frozen_acd141_engine, root: frozen_repo, path: engines/acd141/acd_engine.py, access: public, step: [statewide run], source: "same commit", md5: d83f8320089c6190932ba2d632e93fc2}
+  - {id: frozen_scenarios, root: frozen_repo, path: config/scenarios/ma_06_scenarios_FROZEN_2026-10-19.yml, access: public, step: [statewide run], source: "same commit", md5: 9b48fdeb094332a88810c7b1547835d4}
+  - {id: frozen_stack_assemble23, root: frozen_stack, path: tools/mpi23/assemble23.py, access: public_derived, step: [A2 assembly, MPI row],
+     source: "frozen v2.3 scoring stack; NOT on GitHub as of 4 Dec 2026, see frozen_stack.tsv"}
+  - {id: frozen_stack_score, root: frozen_stack, path: tools/score/score.py, access: public_derived, step: [A2 assembly], source: "same, see frozen_stack.tsv"}

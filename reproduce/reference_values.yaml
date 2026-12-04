@@ -1,0 +1,62 @@
+# Two-tier gates for the public-coordinate reproduction path (read by reproduce/lib/gates.py).
+# Tier 1 = structural and checksum gates; they PASS or FAIL and stop the driver. Each tolerance below names its measured basis.
+# Tier 2 = published reference values from the published run (computed with data access that this repository does not distribute).
+#          They are REPORT ONLY: no tolerance is set, because no difference between a public-coordinate run and the published run has been
+#          measured yet. Do not read a gap to these numbers as a failure or as agreement until a public-coordinate reference exists.
+tier1:
+  shuffle_invariance:            # row-order shuffle of the stage 1 inputs must leave every stage 1 array unchanged
+    abs_tol: 1.0e-9
+    basis: "AMENDMENT_A3 section 9: max abs difference 0 over 281 draw arrays and 66 complete arrays, 1.1e-16 over 441 mpi23 arrays; section 4 gate limit 1e-9 (measured 1.4e-16)"
+  acd141_gate:                   # a2_assemble.py gate: acd141 row from the stored registered draws through the frozen stack
+    abs_tol: 5.0e-4              # tolerance coded in a2_assemble.py gate()
+    MPI_registered: 43.6838
+    MPI_lo95: 41.6799
+    MPI_hi95: 45.3871
+    MPI_c5_net: 28.6838
+    basis: "AMENDMENT_A3 sections 6 and 10 (gate reproduces 43.68 and 28.68 through the frozen v2.3 stack; stored draws, no site map input)"
+  statewide_verify:
+    stands: 3565
+    max_failures: 0
+    stock0_engine_vs_fia_max_rel_max: 1.0e-9   # A3 section 4 limit; published runs 3.57e-15
+    no_harvest_removals_abs_max: 0.0           # published 0.0 in all 10 periods
+    basis: "AMENDMENT_A3 sections 4 and 7 (3,565 stands depend on the inventory frame only; 179 chunks of 20)"
+  ensemble_checks:
+    abs_tol: 1.1e-3              # the largest of the 100 numeric values under checks in the published file is 1.0326e-3 (C5_old_vs_stored, E8f, bt); rounded up, no further margin
+    basis: "measured on the published results/ensemble_framework/assemble_checks.json (rebuild-versus-stored and second-path checks; 7 of 100 values are nonzero, all below 1.1e-3). Basis is the published run: a first public-coordinate run may need a re-measured value"
+  esi_public_step:               # reproduce/public/r0_esi_public.R on the pinned public FIADB snapshot
+    me_plot_md5: 0a69775195a7e78a81a04e97d68db020
+    me_plot_rows: 21638
+    esi_public_rows: 18591
+    esi_fallback_rows: 3047
+    out_md5: 8f68eb54cc2b5e8123edfa1119265768
+    basis: "measured 4 Dec 2026 on firebreather (public-coordinate reference, see public_reference below); identical to the public-position column of the published ESI table on all 18,591 non-missing rows (max abs difference 0.0 m)"
+  csi_maps:                      # reproduce/public/r0_maps_public.py outputs (rows = pairs or plots of each set), md5 of the files
+    sicond_c14_md5_pinned_to_published: true
+    sicond: {c2hold: 64a7615189ea82e185d1dd935588b04f, treated: d8f727ca040f8270da3c5b94567e234f, bakuzis: 30cd0b931ef018e0493bac7aa6d0a8cb}
+    c14: {c2hold: b448aaa34e2e5542c388e36ff1cb15a4, treated: 94aa4e553d0f0e577f881e5c6854c005, bakuzis: 771749fd9f60a044530e6a66ba6d48b5}
+    esi_public_reference: {c2hold: bcb06eadcdc4acc5e99a30a364e8de81, treated: 2a474e1c1d3296f047437ae857555f19, bakuzis: c9a2c0ffccf06f2503447f7f29551e0d}
+    rows: {c2hold: 3790, treated: 1287, bakuzis: 1356}
+    basis: "measured 4 Dec 2026: the SICOND and 14 m maps are byte-identical to the published run (public COND table, no position input); the ESI maps are the public-coordinate reference (they differ from the published ESI maps, see public_reference)"
+tier2_published:                 # published run (NOT expected to reproduce exactly on public coordinates); report only, no tolerance
+  tolerance: none_set
+  mpi_registered: {value: 70.46, lo95: 67.92, hi95: 72.82}
+  mpi_c5_net: {value: 70.06, lo95: 67.05, hi95: 72.06}
+  mpi_by_domain: {value: 66.35}
+  pillars: {P1: 37.79, P2: 81.73, P3: 86.61, P4: 100.0, P5: 69.74}
+  pillars_full_precision: {P1: 37.78564297693548, P2: 81.72547058081139, P3: 86.61417322834646, P4: 100.0, P5: 69.7390185743842}
+  bootstrap: {draws: 1000, seed: 20261103}
+  source: "results/maine/a2_pillars_a.csv, docs/AMENDMENT_A2_fullmpi_20261203.md, docs/AMENDMENT_A3_statewide_cardinal_20261203.md section 10"
+  ensemble_E3_a143: {value: 81.19, lo95: 78.18, hi95: 83.47, old_E3: 83.18, file: results/ensemble_framework/ensemble_rows.csv}
+public_reference:                # values produced on the public-coordinate path; only measured entries appear here
+  esi_public_step:
+    measured: "2026-12-04, firebreather, R 4.5.1, gdal from /usr/bin"
+    public_rows: 18591
+    fallback_14_rows: 3047
+    quantiles_public_rows_m: {p05: 13.0, p25: 14.1, p50: 15.3, p75: 16.6, p95: 18.4}
+    out_md5: 8f68eb54cc2b5e8123edfa1119265768
+  esi_maps_vs_published_run:      # measured 4 Dec 2026, aggregate only: public-position ESI map minus the ESI map of the published run, metres
+    c2hold: {n: 3790, identical: 329, differ: 3461, mean_abs_m: 0.845, p95_abs_m: 2.3, max_abs_m: 5.2}
+    treated: {n: 1287, identical: 86, differ: 1201, mean_abs_m: 0.897, p95_abs_m: 2.5, max_abs_m: 5.0}
+    bakuzis: {n: 1356, identical: 169, differ: 1187, mean_abs_m: 0.896, p95_abs_m: 2.8, max_abs_m: 6.3}
+    reading: "the published MPI inputs differ from the public-coordinate inputs by about 0.9 m of ESI on average, so the published pillars are not expected to reproduce exactly; the size of the effect on the MPI is not measured"
+  full_row: "not run: the downstream chain (stage 1 projections, P2 hindcast, P3 Bakuzis, statewide run) takes many hours and needs the frozen stack, which is not in this repository; no public-coordinate MPI exists yet"

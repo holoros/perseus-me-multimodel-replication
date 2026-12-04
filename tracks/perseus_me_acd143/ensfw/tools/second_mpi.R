@@ -1,0 +1,8 @@
+# independent R recomputation of every ensemble MPI from its S values and P3 (pts(S)=100*max(0,1-(exp(S)-1)/0.5); weights .30 .20 .20 .15 .15)
+d <- read.csv(file.path(Sys.getenv("HOME"), "perseus_me/tracks/acd143/ensfw/out/assemble/ensemble_rows.csv"), row.names = 1)
+pts <- function(s) 100 * pmax(0, 1 - (exp(s) - 1) / 0.5)
+P1 <- pts((0.35 * d$S_C1 + 0.25 * d$S_C2) / 0.60)
+m <- 0.30 * P1 + 0.20 * pts(d$S_C3) + 0.20 * d$P3 + 0.15 * pts(d$S_C5) + 0.15 * pts(d$S_C4)
+out <- data.frame(row = rownames(d), MPI_python = d$MPI, MPI_R = m, absdiff = abs(m - d$MPI))
+print(out, digits = 8)
+write.csv(out, file.path(Sys.getenv("HOME"), "perseus_me/tracks/acd143/ensfw/out/assemble/second_path_mpi_R.csv"), row.names = FALSE)
