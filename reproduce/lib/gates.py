@@ -31,7 +31,7 @@ def contract(path):
                 if it.get("no_coordinate_columns"):
                     leak = [c for c in h if COORD_NAME.search(c)]; ok &= not leak; msg.append(f"coordinate-like columns {leak}" if leak else "no coordinate columns")
         if it.get("md5") and p.is_file(): m = md5(p) == it["md5"]; ok &= m; msg.append("md5 ok" if m else "md5 differs from pinned")
-        if it.get("rows") and p.suffix == ".csv": r = nrows(p) == it["rows"]; msg.append(f"rows {'ok' if r else 'differ from pinned ' + str(it['rows'])}")
+        if it.get("rows") and p.suffix == ".csv": r = nrows(p) == it["rows"]; ok &= r; msg.append(f"rows {'ok' if r else 'differ from pinned ' + str(it['rows'])}")
         say(ok, " ".join(map(str, msg))); bad += (not ok)
     print(f"contract: {miss} missing, {bad} failed"); return 1 if (bad or (miss and not os.environ.get("CONTRACT_ALLOW_MISSING"))) else 0
 def esi_map(csvp, plotp):
@@ -108,7 +108,7 @@ def frozen(tsv):
     if os.environ.get("CONTRACT_ALLOW_MISSING"): return 0
     return 0 if r else 1
 def frozen_repo(lineage_tsv, frozen_dir, stack_tsv, contract_yaml=None):
-    """the staged public copy under frozen/ equals the lineage table, and the lineage table equals the original md5 lists: frozen_stack.tsv (115 files) plus, when the contract is given, its frozen_repo entries (tree t5_rerun, 4 files)"""
+    """the staged public copy under frozen/ equals the lineage table, and the lineage table equals the original md5 lists: frozen_stack.tsv (115 files) plus, when the contract is given, its frozen_repo entries (tree t5_rerun, 4 files); a file under frozen/ that is not a lineage row fails, and a symlink anywhere under frozen/ fails. The tables sit in the same repository as the files, so this checks consistency, not authenticity."""
     rows = [ln.rstrip("\n").split("\t") for ln in Path(lineage_tsv).read_text().splitlines()[1:] if ln.strip()]
     orig = {}
     for ln in open(stack_tsv):
@@ -120,11 +120,24 @@ def frozen_repo(lineage_tsv, frozen_dir, stack_tsv, contract_yaml=None):
     okf = badf = missf = 0
     for t, rel, om, sm, status, *_ in rows:
         p = Path(frozen_dir) / t / rel
-        if not p.exists(): missf += 1
+        if p.is_symlink(): badf += 1
+        elif not p.exists(): missf += 1
         elif md5(p) != sm or (status == "unchanged" and sm != om): badf += 1
         else: okf += 1
+    listed = {(r[0], r[1]) for r in rows}; extra = []; links = []
+    for dp, dn, fn in os.walk(frozen_dir, followlinks=False):
+        for n in dn + fn:
+            q = Path(dp) / n
+            if q.is_symlink(): links.append(q.relative_to(frozen_dir).as_posix())
+        for n in fn:
+            q = Path(dp) / n
+            if q.is_symlink(): continue
+            parts = q.relative_to(frozen_dir).parts
+            if (parts[0], "/".join(parts[1:])) not in listed: extra.append(q.relative_to(frozen_dir).as_posix())
+    for x in extra[:5]: print(f"UNLISTED file under frozen/: {x}")
+    for x in links[:5]: print(f"SYMLINK under frozen/: {x}")
     same_set = {(r[0], r[1]): r[2] for r in rows} == orig
-    r = say(missf == 0 and badf == 0 and same_set and len(rows) == len(orig), f"staged frozen copy: {okf} of {len(orig)} files match the lineage table, {badf} differ, {missf} missing; original md5 lists (frozen_stack.tsv and the contract) equal the lineage table: {same_set}")
+    r = say(missf == 0 and badf == 0 and same_set and len(rows) == len(orig) and not extra and not links, f"staged frozen copy: {okf} of {len(orig)} files match the lineage table, {badf} differ, {missf} missing, {len(extra)} unlisted, {len(links)} symlinks; original md5 lists (frozen_stack.tsv and the contract) equal the lineage table: {same_set}")
     return 0 if r else 1
 def projections(rel):
     j = json.load(open(Path(rel) / "h1_run_summary.json")); ok = say(j["chains_failed"] in (0, None) and j["chains_ok"] == j["chains"], f"P2 hindcast chains: {j['chains']} chains, {j['chains_ok']} ok, {j['chains_failed']} failed (published run: 1,732 chains, 0 failed; reference only)")

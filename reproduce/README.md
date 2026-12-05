@@ -33,6 +33,13 @@ Options: `--paths FILE`, `--stage a,b`, `--shuffle-seed N`, `--statewide-run`, `
 
 Each tolerance in `reference_values.yaml` carries its measured basis. Tier 2 values have no tolerance on purpose.
 
+## What the gates establish
+The lineage table (`lineage/frozen_rewrite.tsv`), the frozen stack list (`frozen_stack.tsv`) and the data contract (`data_contract.yaml`) live in this same repository as the files they describe. The `contract`, `frozen` and `frozen_repo` gates therefore check that the files and the tables agree with each other (consistency), not that the staged files are authentic copies of the authors' originals: whoever can edit the repository can edit a file and its table row together. Authenticity rests on the original md5 values read on the authors' server on 4 and 5 Dec 2026, which this repository records but cannot prove.
+
+Two controls are different things. The row-order shuffle of the assembly stage permutes draw order and pillar order and must leave the MPI and its interval unchanged, so it is an invariance test with a tolerance. The seed-7 label shuffle of the row stage permutes labels and is a designed null that is expected to change the score, so it has no tolerance: in the authors' run it moves P3 from 86.61 to 83.20 and the MPI from 70.46 to 69.78 (`a2_mpi_row_a.json` against `a2_mpi_row_s.json`), and it is a control, not an invariance test.
+
+Gate changes of 5 Dec 2026: the contract gate now counts a row-count mismatch as a failure (before, it printed the mismatch and still passed), and `frozen_repo` now fails on any file under `frozen/` that is not a lineage row and refuses symlinks. `python3 reproduce/tests/test_gates.py` holds the negative tests (wrong row count, one changed byte, unlisted file, symlink, missing file) on temporary files; it needs only PyYAML.
+
 ## Known gaps for an outside user
 These are stated as they are on 5 Dec 2026. Nothing below has been filled in with a guess.
 
