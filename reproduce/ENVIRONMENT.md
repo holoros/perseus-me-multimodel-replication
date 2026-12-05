@@ -20,7 +20,7 @@ GDAL 3.2.2 command line tools (`gdallocationinfo`, used by `reproduce/public/r0_
 | AcadianGY 14.1 | `engine/AcadianGY_14.1.r` md5 `0bf27dde81240e6bdf59c9a90f0051bd`, fvs-acd main at `14aceaec5a27` | https://github.com/holoros/fvs-acd | copied from the README: unverified |
 | LANDIS-II | image `landis-ii_v8_allext_v1.0.sif` md5 `7c255eedb76f248e4386f184e2d70dbe`, Biomass Succession v7, Biomass Harvest v6; landis2HPC commit unverified | https://github.com/holoros/landis2HPC | copied from the README: unverified; not used by the acd143 chain itself |
 | libcbm | 2.10.2 (tag), CBM-CFS3; AIDB defaults version unverified | https://github.com/cat-cfs/libcbm_py | copied from the README: unverified; not used by the acd143 chain itself |
-| Frozen T5 rerun repo | holoros/multimodel-carbon commit b92c437 (branch feat/perseus-me-rerun); `engines/treelist/run_treelist.py` md5 `c4e6916cc38fbbd05e9429c960cf2c28` | https://github.com/holoros/multimodel-carbon | md5 re-read from GitHub on 4 Dec 2026 and equal to AMENDMENT_A3 |
+| Frozen T5 rerun repo | holoros/multimodel-carbon commit b92c437 (branch feat/perseus-me-rerun); `engines/treelist/run_treelist.py` md5 `c4e6916cc38fbbd05e9429c960cf2c28` | https://github.com/holoros/multimodel-carbon (private); the four pinned files are also staged in this repository under `frozen/t5_rerun` | md5 re-read from GitHub on 4 Dec 2026 and equal to AMENDMENT_A3; the four staged copies have the same md5 as the originals (5 Dec 2026) |
 | Frozen v2.3 scoring stack, hindcast and engine libraries | local worktrees, not on GitHub | authors | file md5 list in `frozen_stack.tsv`; 115 of 115 listed files matched on the server |
 
 ## Container
