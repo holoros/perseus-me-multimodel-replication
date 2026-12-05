@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Stage gates for the public-coordinate reproduction path. Tier 1 gates exit 1 on failure; tier 2 prints published reference values only.
 Aggregates only: nothing printed is a plot-level value.
-usage: gates.py contract CONTRACT.yaml | esi_map CSV PLOT_CSV | row_csv PILLARS.csv | shuffle DIR_A DIR_S | statewide OUT_DIR | ens_checks JSON | acd141_log LOG | published"""
+usage: gates.py contract CONTRACT.yaml | esi_map CSV PLOT_CSV | frozen TSV | frozen_repo LINEAGE_TSV FROZEN_DIR STACK_TSV | row_csv PILLARS.csv | shuffle DIR_A DIR_S | statewide OUT_DIR | ens_checks JSON | acd141_log LOG | published"""
 import csv, hashlib, json, os, re, sys
 from pathlib import Path
 import yaml
@@ -91,16 +91,37 @@ def csimaps(d):
         p = Path(d) / f"csimap_{s}_esi.csv"; r = p.exists() and md5(p) == R["esi_public_reference"][s]
         print(("PASS " if r else "INFO ") + f"{p.name} {'equals' if r else 'differs from'} the public-coordinate reference md5 (differs when the ESI raster or FIADB snapshot differ)")
     return 0 if ok else 1
+def staged_md5s(tsv):
+    lt = Path(tsv).resolve().parent / "lineage/frozen_rewrite.tsv"
+    if not lt.exists(): return {}
+    rows = [ln.rstrip("\n").split("\t") for ln in lt.read_text().splitlines()[1:] if ln.strip()]
+    return {(r[0], r[1]): r[3] for r in rows}
 def frozen(tsv):
-    roots = {"acd142": os.environ["PME_FROZEN_STACK"], "G": os.path.join(os.environ["PME_HOME"], "tracks/G")}; ok = miss = diff = 0
+    roots = {"acd142": os.environ["PME_FROZEN_STACK"], "G": os.path.join(os.environ["PME_HOME"], "tracks/G")}; ok = miss = diff = 0; staged = staged_md5s(tsv)
     for ln in open(tsv):
         if ln.startswith("#") or ln.startswith("tree\t"): continue
         t, rel, m, _ = ln.rstrip("\n").split("\t"); p = Path(os.path.expanduser(roots[t])) / rel
         if not p.exists(): miss += 1
-        elif md5(p) != m: diff += 1
-        else: ok += 1
-    r = say(miss == 0 and diff == 0, f"frozen stack files: {ok} match, {diff} differ, {miss} missing (not in this repository, see DATA.md)")
+        elif md5(p) == m or md5(p) == staged.get((t, rel)): ok += 1
+        else: diff += 1
+    r = say(miss == 0 and diff == 0, f"frozen stack files: {ok} match (the original md5, or the staged public copy of lineage/frozen_rewrite.tsv), {diff} differ, {miss} missing (public copy is under frozen/, see DATA.md)")
     if os.environ.get("CONTRACT_ALLOW_MISSING"): return 0
+    return 0 if r else 1
+def frozen_repo(lineage_tsv, frozen_dir, stack_tsv):
+    """the staged public copy under frozen/ equals the lineage table, and the lineage table equals frozen_stack.tsv (original md5, 115 files)"""
+    rows = [ln.rstrip("\n").split("\t") for ln in Path(lineage_tsv).read_text().splitlines()[1:] if ln.strip()]
+    orig = {}
+    for ln in open(stack_tsv):
+        if ln.startswith("#") or ln.startswith("tree\t"): continue
+        t, rel, m, _ = ln.rstrip("\n").split("\t"); orig[(t, rel)] = m
+    okf = badf = missf = 0
+    for t, rel, om, sm, status, *_ in rows:
+        p = Path(frozen_dir) / t / rel
+        if not p.exists(): missf += 1
+        elif md5(p) != sm or (status == "unchanged" and sm != om): badf += 1
+        else: okf += 1
+    same_set = {(r[0], r[1]): r[2] for r in rows} == orig
+    r = say(missf == 0 and badf == 0 and same_set and len(rows) == len(orig), f"staged frozen copy: {okf} of {len(orig)} files match the lineage table, {badf} differ, {missf} missing; original md5 list equals frozen_stack.tsv: {same_set}")
     return 0 if r else 1
 def projections(rel):
     j = json.load(open(Path(rel) / "h1_run_summary.json")); ok = say(j["chains_failed"] in (0, None) and j["chains_ok"] == j["chains"], f"P2 hindcast chains: {j['chains']} chains, {j['chains_ok']} ok, {j['chains_failed']} failed (published run: 1,732 chains, 0 failed; reference only)")
@@ -109,5 +130,5 @@ def projections(rel):
 def published():
     print(yaml.safe_dump(REF["tier2_published"], sort_keys=False)); return 0
 if __name__ == "__main__":
-    f = {"contract": contract, "esi_map": esi_map, "row_csv": row_csv, "shuffle": shuffle, "statewide": statewide, "ens_checks": ens_checks, "acd141_log": acd141_log, "frozen": frozen, "csimaps": csimaps, "projections": projections, "published": published}[sys.argv[1]]
+    f = {"contract": contract, "esi_map": esi_map, "row_csv": row_csv, "shuffle": shuffle, "statewide": statewide, "ens_checks": ens_checks, "acd141_log": acd141_log, "frozen": frozen, "frozen_repo": frozen_repo, "csimaps": csimaps, "projections": projections, "published": published}[sys.argv[1]]
     sys.exit(f(*sys.argv[2:]))

@@ -1,0 +1,9 @@
+[
+ {"id": "<jobid>", "stage": "build", "commit": "f9f2774", "wall": "00:00:39", "note": "chain build, CEM lists; acd141 smoke failed (Rscript not on PATH)"},
+ {"id": "<jobid>", "stage": "build", "commit": "f9f2774, uncommitted job script edits", "wall": "00:00:35", "note": "same; acd141 smoke failed (venv reactivation restored the PATH)"},
+ {"id": "<jobid>", "stage": "build", "commit": "f9f2774, uncommitted job script edits (committed as 61f9453)", "wall": "00:01:24", "note": "chain build, CEM lists, smoke 8 chains per tree list arm (all ran)"},
+ {"id": "<jobid>", "stage": "cem", "commit": "f9f2774, uncommitted job script edits (committed as 61f9453)", "wall": "00:02:29", "note": "CEM run (6 cycles, 20 sims, seed 20261029) and extraction"},
+ {"id": "<jobid>", "stage": "engines", "commit": "61f9453", "wall": "00:12:05", "note": "FVS default rerun, OSM continuous, acd141 csi14 and sicond"},
+ {"id": "<jobid>", "stage": "aggregate", "commit": "61f9453", "wall": "00:01:12", "note": "superseded: CEM missing condition rule not applied"},
+ {"id": "<jobid>", "stage": "aggregate", "commit": "bbb8299", "wall": "00:01:11", "note": "release tables and acceptance"}
+]

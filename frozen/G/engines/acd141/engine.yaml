@@ -1,0 +1,19 @@
+# lineage: source engines/acd141/engine.yaml, original md5 28254e0f94943108c264f7bf04b3a1b9
+# path roots, site names and scheduler ids replaced by PME_* variables or placeholders by reproduce/lineage/rewrite_frozen.py; logic otherwise unchanged; see reproduce/lineage/frozen_rewrite.tsv
+# AcadianGY 14.1 engine (FVS-ACD 14.1, R release of holoros/fvs-acd main) through engines/treelist/run_treelist.py.
+engine: acd141
+label: "FVS-ACD 14.1 (AcadianGY 14.1 R release, holoros/fvs-acd main 14aceae)"
+repo: $PME_CLUSTER_ROOT/t2_engines_ref/fvs-acd   # read only clone of holoros/fvs-acd main at 14aceae
+csi_m: 14.0                                                            # benchmark value where no ESI was available
+pins:
+  base_13_1: {path: $PME_CLUSTER_ROOT/t2_engines_ref/fvs-acd/engine/AcadianGY_13.1.r, md5: 5894df6013c701d09e7ba67ba6c2f090}
+  ddbh_b0b1b2: {path: $PME_CLUSTER_ROOT/t2_engines_ref/fvs-acd/engine/model_b0b1b2.r, md5: bb51eeada62796532ce3a7212a5c6451}
+  engine_14_0_4: {path: $PME_CLUSTER_ROOT/t2_engines_ref/fvs-acd/engine/AcadianGY_14.0.4.r, md5: 61f95d99f896e8e513930d6e33a7391a}
+  overlay_14_1: {path: $PME_CLUSTER_ROOT/t2_engines_ref/fvs-acd/engine/AcadianGY_14.1.r, md5: 0bf27dde81240e6bdf59c9a90f0051bd}
+  loader: {path: $PME_CLUSTER_ROOT/t2_engines_ref/fvs-acd/engine/load_acd141.R, md5: aa7baea21c65b05fa0b3198d9d681df8}
+  coef_mortality: {path: $PME_CLUSTER_ROOT/t2_engines_ref/fvs-acd/engine/coef/v14_coef_bundle_2026-09-08.rds, md5: 4740de88af8231677d828dec8e5b753c}
+  coef_v141: {path: $PME_CLUSTER_ROOT/t2_engines_ref/fvs-acd/engine/coef/v141_option3_offline_coefs_r5_2026-09-23.rds, md5: c8f02f5841e98b93cb532b6fa9b1fc51}
+calibration_domain:
+  status: in_domain
+  reason: "AcadianGY 14.1 is built for Maine, New Brunswick, Nova Scotia and Quebec (docs/user-guide.md section 6); Maine AOI"
+  fitted: "L and T on Maine CTRN and BAXTER installations; 14.0.4 BAI target on CSI 15.6 to 21.2 m; csi 14 m here is below that range"

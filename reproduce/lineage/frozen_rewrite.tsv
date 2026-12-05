@@ -1,0 +1,116 @@
+tree	path	original_md5	staged_md5	status	substitutions
+acd142	tools/acd142/a1_regional_score.py	ad6273d97e5183e050d4938429c8bb97	ad6273d97e5183e050d4938429c8bb97	unchanged	
+acd142	tools/acd142/project_r1.py	79130457140d9cfb027c9275a0bf5d59	79130457140d9cfb027c9275a0bf5d59	unchanged	
+acd142	tools/acd142/r0_bk_smoke_check.py	a92efa50bbd25a7483535bea2b385d34	a92efa50bbd25a7483535bea2b385d34	unchanged	
+acd142	tools/acd142/r0_link.py	99791910eb89d31c83904298ff96d8e4	99791910eb89d31c83904298ff96d8e4	unchanged	
+acd142	tools/acd142/r0_maps.py	8ba092de03ec65170d94a228ca0cda0d	8ba092de03ec65170d94a228ca0cda0d	unchanged	
+acd142	tools/acd142/r0_repro_check.py	b19f5129ba293f36254bc08c4d278ad9	b19f5129ba293f36254bc08c4d278ad9	unchanged	
+acd142	tools/acd142/r0_tagcheck.py	04adb9bffc430d39fb4543bb9e85d6d7	04adb9bffc430d39fb4543bb9e85d6d7	unchanged	
+acd142	tools/acd142/r1_bakuzis.sh	b6ee23d51942aa19783d9e9b3a5f025f	0ebda2cf0f4c5e8681b8f9d307690e0a	rewritten	pyliteral:3
+acd142	tools/acd142/r1_score.py	ebd6621fbb7505192f8eef183e174a46	ebd6621fbb7505192f8eef183e174a46	unchanged	
+acd142	tools/acd142/r1_second.R	5411421ee5b44772f09609cedc160673	5411421ee5b44772f09609cedc160673	unchanged	
+acd142	tools/acd142/r2_tree_score.R	63239722d52f000fb64b1f0dc0d03cca	63239722d52f000fb64b1f0dc0d03cca	unchanged	
+acd142	tools/acd142/r2a_q1_override.R	25a5dadc1eb3bb5e891241a204ccea91	25a5dadc1eb3bb5e891241a204ccea91	unchanged	
+acd142	tools/acd142/r2a_stand_score.py	26d3938f16dbd18d67fe056dfd15f551	26d3938f16dbd18d67fe056dfd15f551	unchanged	
+acd142	tools/acd142/r2b_fit.R	f951d50f15efad4f1b4100ceb2ac7126	f951d50f15efad4f1b4100ceb2ac7126	unchanged	
+acd142	tools/acd142/r2b_metrics.R	b44ebf4679bc5f37f2d851c813cc3766	b44ebf4679bc5f37f2d851c813cc3766	unchanged	
+acd142	tools/acd142/r4_score.py	97758f39960c30ec26ef405d93e4a7fb	97758f39960c30ec26ef405d93e4a7fb	unchanged	
+acd142	tools/acd142/run_howland_r2.sh	fb726cc590141ceb71031f97baabe997	40d49ee03178c8d8483681c95ba84c3f	rewritten	HOME:4, JOBS_DIR:2, R_LIBS_USER:1
+acd142	tools/acd142/run_r1.py	c084ba74a5a9c48ddecad8e924f5d063	c084ba74a5a9c48ddecad8e924f5d063	unchanged	
+acd142	tools/acd142/run_task_a1.sh	961671e88f84d8098e5d1326a8fac5a5	84094504ad24195b971c9850c28ba022	rewritten	HOME:6, JOBS_DIR:1, R_LIBS_USER:1
+acd142	tools/acd142/runner_p50_r2a.R	3d5ecb09acca6c75234c57b89efbb744	4a2773a41d84a127536a5c7e3aa7138c	rewritten	REMOTE_HOME:3, jobid:1
+acd142	tools/bakuzis/acd141_bk_chunk.R	f7de4174c45f25810e9ae1536db6cfb7	f7de4174c45f25810e9ae1536db6cfb7	unchanged	
+acd142	tools/bakuzis/bk_common.py	ef74028c83fb60260de2ceb7e0bd7ab4	7f1f82c8b850c0ddf0856e523eee447e	rewritten	pyliteral:1
+acd142	tools/bakuzis/cem_landis.R	e3cdcb0d8ba9330602df23bb6c7801e2	e3cdcb0d8ba9330602df23bb6c7801e2	unchanged	
+acd142	tools/bakuzis/curves.py	faab26e33fe540a330bda6a692605142	faab26e33fe540a330bda6a692605142	unchanged	
+acd142	tools/bakuzis/extra_tables.py	f27a28c997e014f3a373eb052e747e54	f27a28c997e014f3a373eb052e747e54	unchanged	
+acd142	tools/bakuzis/matrix300.R	eabafe7b89ecd62d3e0c2d1f5071ba42	eabafe7b89ecd62d3e0c2d1f5071ba42	unchanged	
+acd142	tools/bakuzis/project.py	b1f71d0c4c5968755109683912aa5283	b1f71d0c4c5968755109683912aa5283	unchanged	
+acd142	tools/bakuzis/project.sbatch	a8cc96bc19a4339ae1ba7021850b1b61	aeb3932578db1709ff3ba1c3d88fda0b	rewritten	A3_ME_STATE:1, CLUSTER_ROOT:2, VENV:1, account:1, output:1
+acd142	tools/bakuzis/score.R	5105e4b7cc89ec37845a324a4158919e	5105e4b7cc89ec37845a324a4158919e	unchanged	
+acd142	tools/bakuzis/score_v2.R	625ba5380867f79d9045f9bf18187efb	625ba5380867f79d9045f9bf18187efb	unchanged	
+acd142	tools/bakuzis/tables.py	6db1078e58ac497a6afd64ee83a84602	6db1078e58ac497a6afd64ee83a84602	unchanged	
+acd142	tools/bakuzis/vendor/bakuzis_check_step_aware.R	297e2ef3261024d0bc7ad11871afc539	297e2ef3261024d0bc7ad11871afc539	unchanged	
+acd142	tools/bakuzis/vendor/bakuzis_check_step_aware_v2.R	ae7783b601f3c69b7aa980c16ea9e96a	ae7783b601f3c69b7aa980c16ea9e96a	unchanged	
+acd142	tools/bakuzis/vendor/bakuzis_matrix.R	cdeb1786496a51d6602cacac0e2db2bd	cdeb1786496a51d6602cacac0e2db2bd	unchanged	
+acd142	tools/composite/composite.py	766872923e81531185e08ecd6886a266	e035290ba0885778e1292c5b224d046a	rewritten	pyliteral:2
+acd142	tools/composite/composite.sbatch	1280db2badd83a412f8bff1ff09fbe93	1953da11259885af38fa7f99e3f5acbb	rewritten	A3_ME_STATE:1, CBM_VENV:1, CLUSTER_ROOT:1, VENV:1, account:1, output:1
+acd142	tools/composite/figure.py	63d6bec67a42258a8ecd4d0eeae94c43	e059a0fd309ff69fdd66b0b20155635d	rewritten	pyliteral:1
+acd142	tools/composite/t4_hook.py	f2410735525acd6fae1d9e3ec6bfc676	f2410735525acd6fae1d9e3ec6bfc676	unchanged	
+acd142	tools/mpi2/a1.sbatch	4e4b473f89eb8d5ca7f6b17f9418b5a8	091afb78ae7659cd0e2586da38241a4e	rewritten	A3_ME_STATE:1, CLUSTER_ROOT:2, FIA_ROOT:1, VENV:1, account:1, output:1
+acd142	tools/mpi2/a1_grm.py	58303d7ce0e6eb70dd28655acff7b92c	58303d7ce0e6eb70dd28655acff7b92c	unchanged	
+acd142	tools/mpi2/acd_c1.sbatch	26bebc5742d510bb6912164554fd0495	47bcaaeb1177bc48fd73eafe2d5f230d	rewritten	A3_ME_STATE:1, CLUSTER_ROOT:1, VENV:1, account:1, output:1
+acd142	tools/mpi2/calib.py	e0eb884b3facedcbcb48c2498c166585	e0eb884b3facedcbcb48c2498c166585	unchanged	
+acd142	tools/mpi2/ext.py	3ab7faabef4796a9089af7a4964f3712	3ab7faabef4796a9089af7a4964f3712	unchanged	
+acd142	tools/mpi2/figure2.py	8e101cccfcaa4c323511cb244ddbf53b	8e101cccfcaa4c323511cb244ddbf53b	unchanged	
+acd142	tools/mpi2/make_cfg.py	fa9b10ee155ce3242545363310f8ac1b	1b97f940d21ce40ca4d2cd4a1e8ca091	rewritten	pyliteral:1
+acd142	tools/mpi2/mpi2.py	e30e4ee384cfb0396eca980d8d1bbebf	e92e346d1ebcba47b0a2a875cee47818	rewritten	pyliteral:1
+acd142	tools/mpi2/results_doc.py	c252bb28e8e60c2050ae388b5dd925c8	c252bb28e8e60c2050ae388b5dd925c8	unchanged	
+acd142	tools/mpi2/scen.sbatch	1ac9af69ce3bfe56880cee8956cf0f62	502080c8c7a64fbd03461f9f5beb7289	rewritten	A3_ME_STATE:1, CLUSTER_ROOT:2, VENV:2, account:1, output:1
+acd142	tools/mpi2/score.sbatch	250034d8503b8e787e35f86f1c390163	f6a3ae96d1b12525fe09ee5d8a0aec6b	rewritten	A3_ME_STATE:1, CBM_VENV:1, CLUSTER_ROOT:1, VENV:1, account:1, output:1
+acd142	tools/mpi21/checks.py	9d8177e9709e4e0ec6d67a9c6afdd4e1	9d8177e9709e4e0ec6d67a9c6afdd4e1	unchanged	
+acd142	tools/mpi21/jobs.sbatch	dae97dd221c4c97102f933550a4b6c1f	bea2a142218fdd58cc75ef33e9209669	rewritten	A3_ME_STATE:1, CBM_VENV:1, CLUSTER_ROOT:1, FIA_ROOT:1, VENV:1, account:1, jobid:1, output:1
+acd142	tools/mpi21/mpi21.py	076b0b40fdbaa9a250247048d5697453	bbcb85670f338bf4086224fcb152141e	rewritten	pyliteral:1
+acd142	tools/mpi21/results_doc.py	78bc2cc0f2910907160308c080116a4f	78bc2cc0f2910907160308c080116a4f	unchanged	
+acd142	tools/mpi21/score.sbatch	a7dab4f8e9e41a27e3291a69c6019b3e	6e837d1d24567df739534c8d76859477	rewritten	A3_ME_STATE:1, CBM_VENV:1, CLUSTER_ROOT:1, VENV:1, account:1, output:1
+acd142	tools/mpi22/assemble22.py	184f31504b64c4cfd26387b923e81d73	0ec4793269ba92d2d894e15971f51a71	rewritten	pyliteral:1
+acd142	tools/mpi22/assemble_r1.py	b68b0fa8d4f79f9c207182351c4ca546	606fd57c91a6f426c0472dd61c2dd825	rewritten	pyliteral:1
+acd142	tools/mpi22/ext22.py	08953a62f723aa2e67cb205a559f1179	08953a62f723aa2e67cb205a559f1179	unchanged	
+acd142	tools/mpi22/figure22.py	65a9ed9744005447bc65e829bec944b6	65a9ed9744005447bc65e829bec944b6	unchanged	
+acd142	tools/mpi22/figure_r1.py	0c045624260628a96a424b6f80ba625a	0c045624260628a96a424b6f80ba625a	unchanged	
+acd142	tools/mpi22/landis_orient.py	e758199812c96db7fd6803f901eedb41	3fdf7010c1adeba62288180e19666fb6	rewritten	pyliteral:1
+acd142	tools/mpi22/p3_22.py	bbfdec7673eb6e58caf379ff3a969f0c	bbfdec7673eb6e58caf379ff3a969f0c	unchanged	
+acd142	tools/mpi22/readme22.py	9934be572e16fd2e60e91775bfd94394	f58f53d222ceba481798c0d64eba6e19	rewritten	pyliteral:1
+acd142	tools/mpi22/readme_r1.py	947fa87f8cdf6165423beacc7abb52a4	9e7a14efa34ca1940b22fb72f4e4de11	rewritten	pyliteral:1
+acd142	tools/mpi22/score22.sbatch	3d030f382ad4d122b630af5cd0dedb56	b0e30e2ca144cab4ad0ad3ccd28910ee	rewritten	A3_ME_STATE:1, CLUSTER_ROOT:1, VENV:1, account:1, output:1
+acd142	tools/mpi22/stage2.sbatch	31eef83135d7abef0ed4322da4d5e489	6ad0d23bd505eef79fa968c3dadc6ed3	rewritten	A3_ME_STATE:1, CBM_VENV:1, CLUSTER_ROOT:1, VENV:2, account:1, output:1
+acd142	tools/mpi22/verify22.py	8ec9a3b3cee27fae1bf6fd01df8899ad	fcc7ba9fe033d64c28408ad2034dbc42	rewritten	pyliteral:1
+acd142	tools/mpi23/assemble23.py	ff48f06d4c629be7e70823743ef64b48	65b4a3b3936af4fa46abf9e34b44375b	rewritten	pyliteral:1
+acd142	tools/mpi23/c5_ens.py	517f4c4a9642882e46623e2123f71d35	321702c3f4445b805baa0b2a203ed39a	rewritten	pyliteral:1
+acd142	tools/mpi23/ext23.py	0cc8e479a288c902ec684910064d3098	0cc8e479a288c902ec684910064d3098	unchanged	
+acd142	tools/mpi23/figure23.py	1350c9b020c914b2b4c61dc5325ff05a	1350c9b020c914b2b4c61dc5325ff05a	unchanged	
+acd142	tools/mpi23/other23.py	dcc36dd658ae4b3fc1ef31d6bc191f63	69145587bce8789c229644265d363ff0	rewritten	pyliteral:1
+acd142	tools/mpi23/p3_23.py	aac0e95f5bc696ecdc750ec21f9997a5	aac0e95f5bc696ecdc750ec21f9997a5	unchanged	
+acd142	tools/mpi23/readme23.py	470cbdcb8c105ccf30e87827badb7c94	1f6f5b7b15081f043397a2ca6f64682c	rewritten	pyliteral:1
+acd142	tools/mpi23/scen_contrast.py	e865a97592b3bada1e14684a490b3d14	aba794c08e2f80d8f82edf8a08bb6a11	rewritten	pyliteral:1
+acd142	tools/mpi23/verify23.py	f473a3d4e201baf7ca3758db40a299ca	c9ba5aadc228e0eead47519ea7e64cdd	rewritten	pyliteral:2
+acd142	tools/score/cem_plot_gate.R	f06c410d35806436cdba16f6007cfed5	f06c410d35806436cdba16f6007cfed5	unchanged	
+acd142	tools/score/results_doc.py	02ef91897489531b052b6ef02d535edd	02ef91897489531b052b6ef02d535edd	unchanged	
+acd142	tools/score/score.py	a609fa24bea0f0b216ceab8d4accdcc8	52dd95ef1ce26c4cb1730a39f4ba919d	rewritten	pyliteral:2
+acd142	tools/score/score.sbatch	63783a14cfc959b7babdef474bce9c19	e92c3bfbcd1ee36139fc14dc42ef93c2	rewritten	CLUSTER_ROOT:1, VENV:1, account:1, output:1
+acd142	tools/score/score_inputs.sbatch	5f110123b13814836e7c2ade46718808	338caefce272b2f258e99d44850c1742	rewritten	A3_ME_STATE:1, CEM_WORK:1, CLUSTER_ROOT:1, FIA_ROOT:1, VENV:1, account:1, output:1
+acd142	tools/v23_D/build_treated.py	a11779d29f3bfb9c6a6be22f72fdfe28	a11779d29f3bfb9c6a6be22f72fdfe28	unchanged	
+acd142	tools/v23_D/repro_compare.py	d34df2d7ccc61bdbb44f7642f711d731	d34df2d7ccc61bdbb44f7642f711d731	unchanged	
+acd142	tools/v23_D/results_doc.py	07adc88a7d9c72de33dd965cbafc3470	07adc88a7d9c72de33dd965cbafc3470	unchanged	
+acd142	tools/v23_D/run_c5.py	d1335ba72a7c94153e34afed59613064	d1335ba72a7c94153e34afed59613064	unchanged	
+acd142	tools/v23_D/score_c5.py	4a210c32e840558ad12ecaae522559a8	4a210c32e840558ad12ecaae522559a8	unchanged	
+acd142	tools/v23_D/verify_c5.py	12032d85dd2242cee7c9988badf041f4	eb54746613793e44e92209885f1e827e	rewritten	pyliteral:1
+G	engines/acd141/acd141_chunk.R	65c884b5773bab1333550dad3256159f	65c884b5773bab1333550dad3256159f	unchanged	
+G	engines/acd141/acd141_pairs.R	8c5d975ab0eeed1055b054212d71595d	8c5d975ab0eeed1055b054212d71595d	unchanged	
+G	engines/acd141/acd_engine.py	fb351786b3bf2eb0e2ddf559b07ce460	fb351786b3bf2eb0e2ddf559b07ce460	unchanged	
+G	engines/acd141/acd_site.py	28f950d8d4c51a325dabcd2fc6954025	28f950d8d4c51a325dabcd2fc6954025	unchanged	
+G	engines/acd141/engine.yaml	28254e0f94943108c264f7bf04b3a1b9	c38a486230acf59555f295fb07bb967a	rewritten	CLUSTER_ROOT:8
+G	engines/fvs/README.md	b2baf5abca45b87e949a7dbe79ccd28f	b2baf5abca45b87e949a7dbe79ccd28f	unchanged	
+G	engines/fvs/arms.py	20c0f7ade7286ed057793332e7c4f15b	20c0f7ade7286ed057793332e7c4f15b	unchanged	
+G	engines/fvs/counts.py	148bb75f6af41d018c54062102014056	148bb75f6af41d018c54062102014056	unchanged	
+G	engines/fvs/fia_matched.py	5e0d2b619c80cc422288e56f2b5f4709	5e0d2b619c80cc422288e56f2b5f4709	unchanged	
+G	engines/fvs/pairs.py	cd5b60ac7b7647e8f244717b97fba313	cd5b60ac7b7647e8f244717b97fba313	unchanged	
+G	engines/fvs/run_gate.py	6fd80298c975eec2d2d0dd6c5640b6f6	6fd80298c975eec2d2d0dd6c5640b6f6	unchanged	
+G	engines/fvs/run_gate_pairs.py	4c491cd2064e2635b74154fd8523ad4a	4c491cd2064e2635b74154fd8523ad4a	unchanged	
+G	engines/fvs/run_hindcast.py	fdd93ba2dbf2a2e47ff0f2b6a6c533e0	fdd93ba2dbf2a2e47ff0f2b6a6c533e0	unchanged	
+G	engines/fvs/run_scenarios.py	da7e285ebb688e9fb86006b0a7f090d3	da7e285ebb688e9fb86006b0a7f090d3	unchanged	
+G	engines/fvs/sprout_diag.py	d8ec08b31ca6f1060f7f5584461b0bb8	d8ec08b31ca6f1060f7f5584461b0bb8	unchanged	
+G	engines/fvs/study_runner/fvs_ls_state_scope_runner_NOSPROUT_2026-10-29.py	3dd00b89f9b29f936944a33c2933464b	b03f48026420c126bbd76fada0c302da	rewritten	jobid:2
+G	engines/fvs/study_runner/fvs_ne_state_scope_runner_frame_resolved_NOSPROUT_2026-10-29.py	626ab676870fc3705e4f1367882f7da8	16098d472b797ec6da53898bc1072f43	rewritten	REMOTE_SCRATCH:1
+G	tools/hindcast/aggregate_h1.py	bba89229f22798124645f41eea0d7226	bba89229f22798124645f41eea0d7226	unchanged	
+G	tools/hindcast/build_chains.py	684d360d9fefb158d210f74ff30ed628	684d360d9fefb158d210f74ff30ed628	unchanged	
+G	tools/hindcast_all/acd141_h1_chunk.R	e909eff3c5b90c9caac7a7a38f26802e	e909eff3c5b90c9caac7a7a38f26802e	unchanged	
+G	tools/hindcast_all/aggregate_all.py	c59e706610ba09b6419d510785bf5683	c59e706610ba09b6419d510785bf5683	unchanged	
+G	tools/hindcast_all/cem_extract.R	d0748371e4d525499aae10a907953a75	d0748371e4d525499aae10a907953a75	unchanged	
+G	tools/hindcast_all/cem_h1.sh	c1e9cd8fe0d1f3bd49546bc2b0f3b0f7	c1e9cd8fe0d1f3bd49546bc2b0f3b0f7	unchanged	
+G	tools/hindcast_all/cem_lists.py	97e81958114208d42602ce96f0751bb6	97e81958114208d42602ce96f0751bb6	unchanged	
+G	tools/hindcast_all/h1_all.sbatch	4b7ce0a4bef8d479d2c248eb6dc444e0	05241df489a22c8c9793ab77d01bc856	rewritten	A3_ME_STATE:1, CEM_CONFIG:1, CEM_DATA:1, CLUSTER_ROOT:1, FIA_ROOT:1, VENV:1, account:1, output:1
+G	tools/hindcast_all/jobs_track_a.json	b012dac73a5247ee8b744023711da6f9	fceafba684cd0544eaf4c91cb729ec6a	rewritten	jobid:7
+G	tools/hindcast_all/results_deviations.md	c21055bbddab44ab6cf643a8f6a13793	80933be1558aa07a5c0d30b114f00607	rewritten	jobid:7
+G	tools/hindcast_all/results_doc.py	0c5d67979648c51b75edf484f7eae700	8fa55b840ded8226f8f9ac5eabd6e185	rewritten	HOME:1
+G	tools/hindcast_all/run_treelist_h1.py	6def3eecc8432b380b6d67dc911a57b6	6def3eecc8432b380b6d67dc911a57b6	unchanged	
