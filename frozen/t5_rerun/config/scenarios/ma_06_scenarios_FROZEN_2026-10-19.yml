@@ -1,0 +1,251 @@
+# ma_06_scenarios_FROZEN_2026-10-19.yml
+# NCASI Model Evaluation, Phase 1 (Northern test: ME NH VT MI WI MN).
+#
+# STATUS: FROZEN 19 Oct 2026 (session 43). Aaron approved the recommended
+# defaults for questions Q4 to Q7 ("resolve all open items and recommendations
+# on autopilot"); see decisions: at the end. Sounding Board questions Q1 to Q3
+# had no recorded answer at freeze; any later member request enters Phase 2.
+# This file is the Phase 1 scenario definition. It is NOT self contained: keys
+# it says carry unchanged from v1 (ycx_02_key, ycx_treemap_key, osm_*, glfps_*)
+# are still read from ma_06_scenarios.yml v1, which stays in place untouched
+# until a merged v2 is built. Nothing below is wired into any script yet.
+# Built from ma_06_scenarios_FREEZE-CANDIDATE_2026-10-16.yml; only the header,
+# meta, the biomass status, the LANDIS climate note and decisions changed.
+# Companion memo: ../2026-10-16_ncasi-scenario-freeze-reconciliation_DRAFT.md
+#
+# Provenance tags used on every value:
+#   carried   = reproduced verbatim from ma_06_scenarios.yml v1 (line cited)
+#   reconciled = a choice between two existing definitions, both cited
+#   new       = did not exist anywhere; stated as new
+#   ASSUMPTION = believed true, not verified against a file; listed in assumptions:
+#
+# Design decisions from v1 lines 4 to 11 carry unchanged: no per management area
+# refit, ma_id is an area weight only, scenarios apply identically to every unit.
+
+meta:
+  name: ncasi_modeleval_phase1_scenarios_frozen
+  version: 2
+  supersedes: ma_06_scenarios.yml v1 for every key defined here; v1 keys not repeated here still apply
+  date: 2026-10-19
+  candidate_source: ma_06_scenarios_FREEZE-CANDIDATE_2026-10-16.yml
+  start_year: 2025          # carried, v1 line 59
+  horizon_years: 50         # carried, v1 line 58
+  step_years: 5             # carried, v1 line 60
+  regen_age: 5              # carried, v1 line 61
+  report_years: [0, 10, 20, 30, 40, 50]   # new; 0 to 10 is the realism gate window
+  eligibility_rule: >-
+    A tool enters the scenario comparison in a state only if it has passed the
+    pre-registered FIA realism gate there by about 13 Nov 2026; otherwise it is
+    reported as failing or partial for that state, with the reason.
+    (2026-10-15_ncasi-phase1-realism-gates_PLAN.md line 63)
+
+# ---------------------------------------------------------------------------
+# 1. CLIMATE. Canonical ids are CMIP6 SSP names. RCP ids survive only as legacy
+#    aliases so v1 consumers (ycx_canonical_ci_treemap.R, CEM tags) still resolve.
+# ---------------------------------------------------------------------------
+climate:
+  - id: baseline
+    label: Current climate
+    aliases: [current]                 # reconciled: v1 line 90 "current", LANDIS "baseline"
+    scale_rcp: 0.0                     # carried, v1 line 92
+    landis_source: Daymet 1991 to 2020 monthly means   # factorial_fb_dryrun_20261003.sh lines 114 to 117
+  - id: ssp245
+    label: SSP2-4.5
+    aliases: [rcp45]                   # reconciled, see assumptions A1
+    scale_rcp: 0.5                     # carried, v1 line 97
+    landis_source: HadGEM3-GC31-LL synthetic delta table   # dry run lines 25, 119 to 121
+    cem_source_legacy: HadGEM2 RCP4.5 (CMIP5) tags          # MEMORY.md line 106
+  - id: ssp585
+    label: SSP5-8.5
+    aliases: [rcp85]                   # reconciled, see assumptions A1
+    scale_rcp: 1.0                     # carried, v1 line 100
+    landis_source: HadGEM3-GC31-LL synthetic delta table
+    cem_source_legacy: HadGEM2 RCP8.5 (CMIP5) tags
+
+climate_tagging_rule: >-
+  Every output row carries climate_id and climate_source. A tool with no
+  climate mechanism runs baseline only and is tagged climate_sensitive false.
+  Its rows are never duplicated under ssp245 or ssp585 (extends v1 lines 245
+  to 251 from GLFPS to every insensitive tool).
+
+# ---------------------------------------------------------------------------
+# 2. OWNERSHIP. Four regime classes kept as the internal vocabulary (what the
+#    code reads); reported as three groups (what the deck says).
+# ---------------------------------------------------------------------------
+owner_regimes:                          # carried verbatim, v1 lines 71 to 76
+  default: NIPF
+  Industrial:   {type: clearcut, R: 45}
+  NIPF:         {type: partial, E: 20, f: 0.30}
+  State:        {type: partial, E: 25, f: 0.25}
+  Public-Other: {type: partial, E: 30, f: 0.15}
+
+owner_reporting_groups:                 # new; matches deck slide 11 notes
+  industrial:            [Industrial]
+  nonindustrial_private: [NIPF]
+  public:                [State, Public-Other]
+
+owner_assignment:
+  preferred: >-
+    USFS forest ownership raster RDS-2025-0045 joined server side on Cardinal
+    (Family to NIPF, Corporate to Industrial, State to State,
+    Federal/Local/Tribal to Public-Other), as ycx_00_strata.R already does.
+    Cited at glfps_scenario_runner_DRAFT_2026-09-03.R lines 22 to 28.
+    Requires Aaron's go-ahead (open question Q6).
+  default_until_decided: >-
+    FIA OWNGRPCD fallback: 40 to NIPF, 30 to State, 10 and 20 to Public-Other,
+    missing to NIPF (fvs_ne_state_scope_runner_frame_resolved_DRAFT_2026-09-07.py
+    lines 570 to 587). Industrial is then empty and the clearcut regime never
+    fires (MEMORY.md lines 1265 to 1267). Report the industrial group as
+    "not separable from FIA condition data" rather than as zero.
+  tribal: folded into Public-Other, no separate class (ASSUMPTION A3)
+  known_mismatch: >-
+    Local government land goes to State under the OWNGRPCD fallback and to
+    Public-Other under the raster rule. Both are inside the public reporting
+    group, so the reported grouping is unaffected; the regime applied differs.
+
+regime_scaling_rule:                    # carried verbatim, v1 lines 82 to 85
+  clearcut_rotation_floor: 10
+  partial_entry_floor: 5
+  removal_fraction_cap: 0.9
+
+# ---------------------------------------------------------------------------
+# 3. MANAGEMENT FUTURES. The five v1 rows, unchanged in value. One new key,
+#    landis_harvest_area_rate, maps each row onto LANDIS.
+#    landis_harvest_area_rate = 0.022 * harvest_multiplier (new, ASSUMPTION A4)
+#    0.022 is the dry run "baseline" HarvestAreas fraction per 5 yr step
+#    (factorial_fb_dryrun_20261003.sh line 168).
+# ---------------------------------------------------------------------------
+management:
+  - id: no_harvest
+    harvest_multiplier: 0.00            # carried, v1 line 118
+    rotation_scale: null                # carried
+    removal_scale: null
+    landis_harvest_area_rate: 0.0       # new; equals dry run level "none"
+    cem_harvest: off                    # new; v1 archives harvested here (MEMORY.md line 543)
+    status: core
+  - id: conservation
+    harvest_multiplier: 0.75            # carried, v1 line 134
+    rotation_scale: 1.6                 # carried
+    removal_scale: 0.5                  # carried
+    landis_harvest_area_rate: 0.0165    # new
+    status: core
+  - id: bau
+    harvest_multiplier: 1.00            # carried, v1 line 147
+    rotation_scale: 1.0
+    removal_scale: 1.0
+    landis_harvest_area_rate: 0.022     # equals dry run level "baseline"
+    status: core
+  - id: intensive
+    harvest_multiplier: 1.25            # carried, v1 line 160
+    rotation_scale: 0.7
+    removal_scale: 1.3
+    landis_harvest_area_rate: 0.0275    # new
+    status: core
+  - id: biomass
+    harvest_multiplier: 1.50            # carried, v1 line 173
+    rotation_scale: 0.55                # NEW in v1 (lines 174 to 177), unreviewed
+    removal_scale: 1.5                  # NEW in v1, unreviewed
+    landis_harvest_area_rate: 0.033     # new
+    status: core_provisional            # Q5 default: run with the v1 scales, every result labelled provisional (scales unreviewed)
+  # Every other v1 key (ycx_02_key, ycx_treemap_key, osm_scenario,
+  # osm_management, glfps_scenario, glfps_thin) carries unchanged from v1
+  # lines 116 to 189 and is not repeated here.
+
+landis_levels_retired:
+  increased: >-
+    Rate 0.035, a +60 percent level (dry run line 168). Nearest five future row
+    is biomass at 0.033. Retired from the frozen set; alternative not taken is
+    to keep it as the LANDIS high level.
+  perseus: >-
+    PerseusBA50 prescription at 0.022 (dry run line 169). Not a management
+    future in v1 and not named in the deck. Retired; alternative not taken is
+    a LANDIS only prescription sensitivity.
+  landis_prescription_note: >-
+    Every LANDIS row keeps the single PartialHarvest prescription (50 percent
+    of every cohort, random stand ranking). Only the area rate varies, so
+    LANDIS represents harvest frequency and not rotation or removal scaling.
+
+# ---------------------------------------------------------------------------
+# 4. TOOL CAPABILITY. What each tool runs under the frozen set.
+# ---------------------------------------------------------------------------
+tools:
+  fvs:      {variants: {NE: [ME, NH, VT], LS: [MI, WI, MN]}, climate_sensitive: false, unit: stand_sample_per_ha}
+  glfps:    {states: [MI, WI, MN], climate_sensitive: false, unit: stand_sample_per_ha}
+  osm:      {states: [ME, NH, VT], climate_sensitive: false, unit: stand_sample_per_ha}
+  cbm_cfs3: {states: all_six, climate_sensitive: false, unit: state_total_on_fia_area,
+             note: "Q10 decay lever exists but is not run; see memo"}
+  landis_ii:
+    states: all_six
+    climate_sensitive: conditional
+    unit: state_total_on_fia_area
+    duration_years: 50
+    climate_cells_rule: >-
+      ssp245 and ssp585 cells are run and reported only once PnET-II tables
+      exist AND the step that writes them leaves the fitted ProbEstablish
+      values untouched. Until then they are BLOCKED, not reported, because they
+      equal their baseline twins (MEMORY.md lines 41 and 1378). Session 43
+      confirmed it directly: a VT run with +5 C and half precipitation was byte
+      identical to its twin, so Biomass Succession does not read the climate
+      table in this configuration. Q7 default: deferred to Phase 2.
+  plot_imputation_cem: {states: all_six, climate_sensitive: true, unit: state_total_on_fia_area,
+                        note: "rerun required; the conus2100 archives carry no scenario contrast"}
+  fia_growth_curves: {states: all_six, climate_sensitive: true, unit: treemap_area_expansion,
+                      note: "climate enters only as the scale_rcp multiplier"}
+
+area:
+  phase1_unit: state
+  management_area_unit: 25,000 to 50,000 ac, added as an area weight when cooperator polygons arrive (deadline 15 Dec 2026)
+  stored_units: [Mg C ha-1, Tg C]
+  display_units: short tons C ac-1     # deck convention; converted at report time only
+
+# ---------------------------------------------------------------------------
+# 5. RUN MATRIX. Inverted from v1 (v1 lines 195 to 209 put the five futures
+#    under rcp45 and rcp85, with current climate as reference only).
+# ---------------------------------------------------------------------------
+run_matrix:
+  core:                 # every eligible tool, every state it covers
+    - {management: no_harvest,   climate: baseline}
+    - {management: conservation, climate: baseline}
+    - {management: bau,          climate: baseline}
+    - {management: intensive,    climate: baseline}
+    - {management: biomass,      climate: baseline}
+  climate_sensitivity:  # climate sensitive tools only (CEM, FIA curves, LANDIS once unblocked)
+    - {management: no_harvest, climate: ssp245}
+    - {management: no_harvest, climate: ssp585}
+    - {management: bau,        climate: ssp245}
+    - {management: bau,        climate: ssp585}
+  ownership: >-
+    Not a crossed factor. Each stand or cell carries its owner regime and
+    results are summarised by owner_reporting_groups.
+
+assumptions:
+  - id: A1
+    text: >-
+      rcp45 to ssp245 and rcp85 to ssp585 are label aliases of similar nominal
+      2100 forcing, not equivalent climate drivers. CEM and FIA curve rows keep
+      climate_source so the CMIP5 and CMIP6 generations are never pooled silently.
+  - id: A2
+    text: >-
+      The Maine LANDIS ownership factorial on Cardinal uses the three deck
+      classes; its landowner_shares.csv was not read in this session.
+  - id: A3
+    text: >-
+      Tribal forest land in the six states is small enough that folding it into
+      Public-Other changes no state total materially. Not measured.
+  - id: A4
+    text: >-
+      Scaling the LANDIS harvest area rate by harvest_multiplier is the LANDIS
+      analogue of Q in ycx_canonical_ci_treemap.R (phi = phi_bau * Q, v1 line 105).
+  - id: A5
+    text: >-
+      CBM-CFS3 inventory classifiers carry no ownership. Not checked in the
+      libcbm bundle.
+
+open_questions: [Q1, Q2, Q3]   # Sounding Board questions; no answer recorded at freeze
+
+decisions:   # Aaron, 19 Oct 2026, recommended defaults accepted
+  Q4: Inverted matrix frozen (five futures under baseline climate as core; four cell climate sensitivity block for climate sensitive tools only).
+  Q5: Biomass row kept with the v1 rotation 0.55 and removal 1.5 scales, reported as provisional.
+  Q6: No ownership raster join in Phase 1; OWNGRPCD fallback stands and the industrial group is reported as not separable from FIA condition data.
+  Q7: LANDIS climate cells deferred to Phase 2 (no PnET-II step before January).
+  scenario_runs_start: 16 Nov 2026, after the 13 Nov gate report, only in tools and states that passed

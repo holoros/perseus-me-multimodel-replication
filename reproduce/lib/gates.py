@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Stage gates for the public-coordinate reproduction path. Tier 1 gates exit 1 on failure; tier 2 prints published reference values only.
 Aggregates only: nothing printed is a plot-level value.
-usage: gates.py contract CONTRACT.yaml | esi_map CSV PLOT_CSV | frozen TSV | frozen_repo LINEAGE_TSV FROZEN_DIR STACK_TSV | row_csv PILLARS.csv | shuffle DIR_A DIR_S | statewide OUT_DIR | ens_checks JSON | acd141_log LOG | published"""
+usage: gates.py contract CONTRACT.yaml | esi_map CSV PLOT_CSV | frozen TSV | frozen_repo LINEAGE_TSV FROZEN_DIR STACK_TSV [CONTRACT.yaml] | row_csv PILLARS.csv | shuffle DIR_A DIR_S | statewide OUT_DIR | ens_checks JSON | acd141_log LOG | published"""
 import csv, hashlib, json, os, re, sys
 from pathlib import Path
 import yaml
@@ -107,13 +107,16 @@ def frozen(tsv):
     r = say(miss == 0 and diff == 0, f"frozen stack files: {ok} match (the original md5, or the staged public copy of lineage/frozen_rewrite.tsv), {diff} differ, {miss} missing (public copy is under frozen/, see DATA.md)")
     if os.environ.get("CONTRACT_ALLOW_MISSING"): return 0
     return 0 if r else 1
-def frozen_repo(lineage_tsv, frozen_dir, stack_tsv):
-    """the staged public copy under frozen/ equals the lineage table, and the lineage table equals frozen_stack.tsv (original md5, 115 files)"""
+def frozen_repo(lineage_tsv, frozen_dir, stack_tsv, contract_yaml=None):
+    """the staged public copy under frozen/ equals the lineage table, and the lineage table equals the original md5 lists: frozen_stack.tsv (115 files) plus, when the contract is given, its frozen_repo entries (tree t5_rerun, 4 files)"""
     rows = [ln.rstrip("\n").split("\t") for ln in Path(lineage_tsv).read_text().splitlines()[1:] if ln.strip()]
     orig = {}
     for ln in open(stack_tsv):
         if ln.startswith("#") or ln.startswith("tree\t"): continue
         t, rel, m, _ = ln.rstrip("\n").split("\t"); orig[(t, rel)] = m
+    if contract_yaml:
+        for it in yaml.safe_load(open(contract_yaml))["inputs"]:
+            if it.get("root") == "frozen_repo": orig[("t5_rerun", it["path"])] = it["md5"]
     okf = badf = missf = 0
     for t, rel, om, sm, status, *_ in rows:
         p = Path(frozen_dir) / t / rel
@@ -121,7 +124,7 @@ def frozen_repo(lineage_tsv, frozen_dir, stack_tsv):
         elif md5(p) != sm or (status == "unchanged" and sm != om): badf += 1
         else: okf += 1
     same_set = {(r[0], r[1]): r[2] for r in rows} == orig
-    r = say(missf == 0 and badf == 0 and same_set and len(rows) == len(orig), f"staged frozen copy: {okf} of {len(orig)} files match the lineage table, {badf} differ, {missf} missing; original md5 list equals frozen_stack.tsv: {same_set}")
+    r = say(missf == 0 and badf == 0 and same_set and len(rows) == len(orig), f"staged frozen copy: {okf} of {len(orig)} files match the lineage table, {badf} differ, {missf} missing; original md5 lists (frozen_stack.tsv and the contract) equal the lineage table: {same_set}")
     return 0 if r else 1
 def projections(rel):
     j = json.load(open(Path(rel) / "h1_run_summary.json")); ok = say(j["chains_failed"] in (0, None) and j["chains_ok"] == j["chains"], f"P2 hindcast chains: {j['chains']} chains, {j['chains_ok']} ok, {j['chains_failed']} failed (published run: 1,732 chains, 0 failed; reference only)")

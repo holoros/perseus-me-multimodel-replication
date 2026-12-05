@@ -30,10 +30,10 @@ inputs:
   - {id: esi_map_public, root: pme_home, path: me_state/acd142/restricted/esi_by_pltcn.csv, access: public_derived, tier: output, step: [site maps],
      source: "OUTPUT of reproduce/public/r0_esi_public.R (public positions only)", columns: [PLT_CN, esi, esi_src], units: metres, no_coordinate_columns: true}
   - {id: frozen_run_treelist, root: frozen_repo, path: engines/treelist/run_treelist.py, access: public, step: [statewide run],
-     source: "https://github.com/holoros/multimodel-carbon commit b92c437 (branch feat/perseus-me-rerun)", md5: c4e6916cc38fbbd05e9429c960cf2c28}
-  - {id: frozen_tlcore, root: frozen_repo, path: engines/treelist/tlcore.py, access: public, step: [statewide run], source: "same commit", md5: 9c518f5f014e7be4099d7235841dbf9c}
-  - {id: frozen_acd141_engine, root: frozen_repo, path: engines/acd141/acd_engine.py, access: public, step: [statewide run], source: "same commit", md5: d83f8320089c6190932ba2d632e93fc2}
-  - {id: frozen_scenarios, root: frozen_repo, path: config/scenarios/ma_06_scenarios_FROZEN_2026-10-19.yml, access: public, step: [statewide run], source: "same commit", md5: 9b48fdeb094332a88810c7b1547835d4}
+     source: "public copy frozen/t5_rerun of this repository (byte copy, staged md5 equals this md5; lineage/frozen_rewrite.tsv); original: https://github.com/holoros/multimodel-carbon (private) commit b92c437, branch feat/perseus-me-rerun", md5: c4e6916cc38fbbd05e9429c960cf2c28}
+  - {id: frozen_tlcore, root: frozen_repo, path: engines/treelist/tlcore.py, access: public, step: [statewide run], source: "same copy and commit", md5: 9c518f5f014e7be4099d7235841dbf9c}
+  - {id: frozen_acd141_engine, root: frozen_repo, path: engines/acd141/acd_engine.py, access: public, step: [statewide run], source: "same copy and commit", md5: d83f8320089c6190932ba2d632e93fc2}
+  - {id: frozen_scenarios, root: frozen_repo, path: config/scenarios/ma_06_scenarios_FROZEN_2026-10-19.yml, access: public, step: [statewide run], source: "same copy and commit", md5: 9b48fdeb094332a88810c7b1547835d4}
   - {id: frozen_stack_assemble23, root: frozen_stack, path: tools/mpi23/assemble23.py, access: public_derived, step: [A2 assembly, MPI row],
      source: "frozen v2.3 scoring stack; NOT on GitHub as of 4 Dec 2026, see frozen_stack.tsv"}
   - {id: frozen_stack_score, root: frozen_stack, path: tools/score/score.py, access: public_derived, step: [A2 assembly], source: "same, see frozen_stack.tsv"}
