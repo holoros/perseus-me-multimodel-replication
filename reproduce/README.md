@@ -33,6 +33,11 @@ Options: `--paths FILE`, `--stage a,b`, `--shuffle-seed N`, `--statewide-run`, `
 
 Each tolerance in `reference_values.yaml` carries its measured basis. Tier 2 values have no tolerance on purpose.
 
+## What the gates establish
+The lineage table (`lineage/frozen_rewrite.tsv`), the frozen stack list (`frozen_stack.tsv`) and the data contract (`data_contract.yaml`) live in this same repository as the files they describe. The `contract`, `frozen` and `frozen_repo` gates therefore check that the files and the tables agree with each other (consistency), not that the staged files are authentic copies of the authors' originals: whoever can edit the repository can edit a file and its table row together. Authenticity rests on the original md5 values read on the authors' server on 4 and 5 Dec 2026, which this repository records but cannot prove.
+
+Gate changes of 5 Dec 2026: the contract gate now counts a row-count mismatch as a failure (before, it printed the mismatch and still passed), and `frozen_repo` now fails on any file under `frozen/` that is not a lineage row and refuses symlinks. `python3 reproduce/tests/test_gates.py` holds the negative tests (wrong row count, one changed byte, unlisted file, symlink, missing file) on temporary files; it needs only PyYAML.
+
 ## Known gaps for an outside user
 These are stated as they are on 5 Dec 2026. Nothing below has been filled in with a guess.
 
