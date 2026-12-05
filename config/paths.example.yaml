@@ -14,4 +14,16 @@ stage_dir: ${pme_home}/work/a3_esi_stage     # staging folder of tools/a3_stage_
 host_profile: cardinal                       # profiles/<name>/host.yaml of the frozen repo used by the statewide launcher
 module_setup: ":"                            # shell snippet run by a143_run.sh before the venv (cluster module loads); ":" = nothing
 python: ${venv}/bin/python
+# Only the frozen-stack job scripts under frozen/ read the keys below (run_howland_r2.sh, run_task_a1.sh and the *.sbatch files). Leave them empty on a
+# single workstation; a script that needs one stops with a message naming the variable. The scheduler account is never stored here: export
+# PME_SBATCH_ACCOUNT in your shell and submit with sbatch --account="$PME_SBATCH_ACCOUNT".
+jobs_dir: ~/jobs                              # scratch folder of the howland and task A1 launchers (they set HOME to a folder below it)
+r_libs_user: ~/R/x86_64-pc-linux-gnu-library/4.5   # R library path of those launchers
+cluster_root: ""                              # sbatch scripts: clone root of the engine and scoring repos on the cluster (the folder that holds t4_score, tE_mpi2, ...)
+cluster_scratch: ""                           # sbatch scripts: other scratch locations
+cluster_home: ""                              # sbatch scripts: home-side folders
+cbm_venv: ""                                  # sbatch scripts: Python environment with libcbm
+cem_config: ""                                # hindcast_all/h1_all.sbatch: CEM engine config folder
+cem_data: ""                                  # hindcast_all/h1_all.sbatch: CEM engine data folder
+cem_work: ""                                  # score/score_inputs.sbatch: CEM work folder
 rscript: Rscript

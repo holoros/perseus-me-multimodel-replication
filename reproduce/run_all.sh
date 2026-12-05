@@ -42,6 +42,7 @@ if has validate; then say "stage validate: inputs, layout, frozen stack, templat
   run "$PY" "$HERE/lib/render_template.py" "$TRK/run/h1_cfg.yaml.tmpl" "$TRK/run/h1_cfg.yaml"
   echo "+ G contract (read only, also in dry-run)"; G contract "$HERE/data_contract.yaml" || [ "$DRY" = 1 ]
   echo "+ G frozen (read only, also in dry-run)"; G frozen "$HERE/frozen_stack.tsv" || [ "$DRY" = 1 ]
+  echo "+ G frozen_repo (public copy under frozen/ against the lineage table, read only, also in dry-run)"; G frozen_repo "$HERE/lineage/frozen_rewrite.tsv" "$REPO/frozen" "$HERE/frozen_stack.tsv" || [ "$DRY" = 1 ]
 fi
 
 if has sitemaps; then say "stage sitemaps: ESI at public positions, then csi maps"
